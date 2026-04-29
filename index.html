@@ -1,0 +1,63 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KeyNest Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Sora:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-orb orb-1"></div>
+  <div class="bg-orb orb-2"></div>
+  <div class="bg-grid"></div>
+
+  <main class="dashboard-shell">
+    <header class="hero">
+      <p class="eyebrow">Smart Access Center</p>
+      <h1>KeyNest Dashboard</h1>
+      <p class="subtext">Securely manage your API keys and preferred location in one elegant control panel.</p>
+    </header>
+
+    <section class="dashboard-card">
+      <div class="card-glow"></div>
+      <form id="dashboardForm" novalidate>
+        <div class="field-group">
+          <label for="openaiKey">OpenAI API Key</label>
+          <div class="input-wrap">
+            <input type="password" id="openaiKey" name="openaiKey" placeholder="Enter your OpenAI key" autocomplete="off" />
+            <button type="button" class="toggle-btn" data-target="openaiKey" aria-label="Show or hide OpenAI key">Show</button>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label for="mapsKey">Maps API Key</label>
+          <div class="input-wrap">
+            <input type="password" id="mapsKey" name="mapsKey" placeholder="Enter your Maps key" autocomplete="off" />
+            <button type="button" class="toggle-btn" data-target="mapsKey" aria-label="Show or hide Maps key">Show</button>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label for="location">Location</label>
+          <div class="input-wrap location-wrap">
+            <input type="text" id="location" name="location" placeholder="City, State or Country" autocomplete="off" />
+            <button type="button" id="detectBtn" class="secondary-btn">Use Current</button>
+          </div>
+        </div>
+
+        <div class="action-row">
+          <button type="submit" class="primary-btn">Save Details</button>
+          <button type="button" id="resetBtn" class="ghost-btn">Clear</button>
+        </div>
+
+        <p id="status" class="status" aria-live="polite"></p>
+      </form>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,26 @@
+name: translator-dashboard
+metadata:
+  description: Azure Translator Dashboard - Web application for managing translator keys and translation
+  author: Azure Developer
+  language: python
+  version: 1.0.0
+
+infra:
+  path: ./infra
+  module: main
+
+services:
+  web:
+    project: .
+    language: python
+    docker:
+      path: ./Dockerfile
+    host: appservice
+
+env:
+  - name: TRANSLATOR_API_KEY
+    description: Azure Translator API Key
+    default: ""
+  - name: TRANSLATOR_LOCATION
+    description: Azure Translator Location/Region
+    default: "eastus"

@@ -1,0 +1,254 @@
+:root {
+  --bg: #f4f8ff;
+  --ink: #1a2a46;
+  --muted: #64748b;
+  --line: #dce7ff;
+  --panel: #ffffff;
+  --primary: #0f6cfe;
+  --primary-dark: #0a4fbf;
+  --accent: #00a28a;
+  --danger: #cc334f;
+  --shadow: 0 18px 40px rgba(15, 45, 89, 0.12);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Manrope, "Segoe UI", sans-serif;
+  color: var(--ink);
+  background: radial-gradient(1300px 600px at 20% -20%, #dbe8ff 0%, rgba(219, 232, 255, 0) 70%),
+    radial-gradient(1000px 500px at 90% 0%, #ddfff8 0%, rgba(221, 255, 248, 0) 60%),
+    var(--bg);
+  position: relative;
+  overflow-x: hidden;
+}
+
+.bg-shape {
+  position: fixed;
+  border-radius: 999px;
+  filter: blur(2px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.bg-shape-1 {
+  width: 320px;
+  height: 320px;
+  background: linear-gradient(145deg, rgba(15, 108, 254, 0.2), rgba(0, 162, 138, 0.12));
+  top: -120px;
+  right: -70px;
+}
+
+.bg-shape-2 {
+  width: 240px;
+  height: 240px;
+  background: linear-gradient(145deg, rgba(0, 162, 138, 0.18), rgba(15, 108, 254, 0.08));
+  bottom: -90px;
+  left: -80px;
+}
+
+.dashboard {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 2.2rem 1rem 3rem;
+  position: relative;
+  z-index: 1;
+}
+
+.hero {
+  margin-bottom: 1.4rem;
+}
+
+.eyebrow {
+  margin: 0;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  color: var(--primary);
+  font-weight: 800;
+}
+
+h1 {
+  margin: 0.35rem 0;
+  font-size: clamp(1.7rem, 2.8vw, 2.6rem);
+}
+
+.subtitle {
+  margin: 0;
+  color: var(--muted);
+}
+
+.panel {
+  margin-top: 1rem;
+}
+
+.two-col {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.card {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 1));
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  box-shadow: var(--shadow);
+  padding: 1.1rem;
+}
+
+h2 {
+  margin: 0 0 0.9rem;
+  font-size: 1.1rem;
+}
+
+.form-stack {
+  display: grid;
+  gap: 0.85rem;
+}
+
+label {
+  display: grid;
+  gap: 0.4rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+input,
+button {
+  font: inherit;
+}
+
+input {
+  border: 1px solid #cfdcf7;
+  border-radius: 10px;
+  padding: 0.72rem;
+  background: #ffffff;
+  color: var(--ink);
+}
+
+input:focus {
+  outline: 3px solid rgba(15, 108, 254, 0.2);
+  border-color: var(--primary);
+}
+
+.input-with-btn {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.5rem;
+}
+
+.row {
+  display: flex;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+
+button {
+  border: 0;
+  border-radius: 10px;
+  padding: 0.72rem 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+button:hover {
+  transform: translateY(-1px);
+}
+
+button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.primary {
+  background: var(--primary);
+  color: #fff;
+}
+
+.secondary {
+  background: #e7eefc;
+  color: var(--ink);
+}
+
+.accent {
+  background: linear-gradient(120deg, var(--accent), #0f6cfe);
+  color: #fff;
+}
+
+.ghost {
+  background: #eef5ff;
+  color: var(--primary-dark);
+}
+
+.message {
+  margin: 0.75rem 0 0;
+  min-height: 1.1rem;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.message.ok {
+  color: #0d7e4f;
+}
+
+.message.error {
+  color: var(--danger);
+}
+
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.7rem;
+}
+
+.stat {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 0.7rem;
+  background: #f8fbff;
+}
+
+.stat-label {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.stat-value {
+  margin: 0.35rem 0 0;
+  font-weight: 700;
+  word-break: break-word;
+}
+
+.result-summary {
+  margin-bottom: 0.8rem;
+  padding: 0.7rem;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: #f8fbff;
+  color: var(--muted);
+}
+
+.result-json {
+  margin: 0;
+  max-height: 340px;
+  overflow: auto;
+  background: #0f172a;
+  color: #c9e0ff;
+  border-radius: 12px;
+  padding: 0.9rem;
+  font-size: 0.8rem;
+  line-height: 1.35;
+}
+
+@media (max-width: 900px) {
+  .two-col {
+    grid-template-columns: 1fr;
+  }
+}

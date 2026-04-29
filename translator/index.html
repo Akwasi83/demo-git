@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Azure Document Intelligence Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-shape bg-shape-1"></div>
+  <div class="bg-shape bg-shape-2"></div>
+
+  <main class="dashboard">
+    <header class="hero">
+      <p class="eyebrow">Azure AI</p>
+      <h1>Document Intelligence Control Center</h1>
+      <p class="subtitle">Set your endpoint and key, then analyze documents directly from this dashboard.</p>
+    </header>
+
+    <section class="panel two-col">
+      <div class="card">
+        <h2>Service Configuration</h2>
+        <form id="configForm" class="form-stack">
+          <label>
+            Endpoint
+            <input id="endpoint" type="url" placeholder="https://your-resource.cognitiveservices.azure.com" required />
+          </label>
+
+          <label>
+            API Key
+            <div class="input-with-btn">
+              <input id="apiKey" type="password" placeholder="Paste your Azure key" required />
+              <button id="toggleKey" type="button" class="ghost">Show</button>
+            </div>
+          </label>
+
+          <label>
+            API Version
+            <input id="apiVersion" type="text" value="2024-11-30" required />
+          </label>
+
+          <label>
+            Model ID
+            <input id="modelId" type="text" value="prebuilt-layout" required />
+          </label>
+
+          <div class="row">
+            <button type="submit" class="primary">Save Settings</button>
+            <button type="button" id="clearSettings" class="secondary">Clear</button>
+          </div>
+        </form>
+        <p id="configMessage" class="message"></p>
+      </div>
+
+      <div class="card">
+        <h2>Current Status</h2>
+        <div class="stat-grid">
+          <article class="stat">
+            <p class="stat-label">Endpoint</p>
+            <p id="savedEndpoint" class="stat-value">Not set</p>
+          </article>
+          <article class="stat">
+            <p class="stat-label">API Key</p>
+            <p id="savedKey" class="stat-value">Not set</p>
+          </article>
+          <article class="stat">
+            <p class="stat-label">Model</p>
+            <p id="savedModel" class="stat-value">Not set</p>
+          </article>
+          <article class="stat">
+            <p class="stat-label">API Version</p>
+            <p id="savedVersion" class="stat-value">Not set</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="card">
+        <h2>Analyze a Document</h2>
+        <form id="analyzeForm" class="form-stack">
+          <label>
+            Document File (PDF, JPG, PNG, TIFF)
+            <input id="documentFile" type="file" accept=".pdf,.jpg,.jpeg,.png,.tiff,.tif" required />
+          </label>
+
+          <button id="analyzeBtn" type="submit" class="accent">Analyze Document</button>
+        </form>
+        <p id="analyzeMessage" class="message"></p>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="card">
+        <h2>Analysis Result</h2>
+        <div id="resultSummary" class="result-summary">Run an analysis to see extracted details here.</div>
+        <pre id="resultJson" class="result-json">{}</pre>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
